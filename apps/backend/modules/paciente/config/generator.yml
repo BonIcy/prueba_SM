@@ -1,0 +1,18 @@
+generator:
+  class: sfDoctrineGenerator
+  param:
+    model_class:           Paciente
+    theme:                 admin
+    route_prefix:          paciente
+    with_show:             false
+    non_verbose_templates: true
+    singular:              Paciente
+    plural:                Pacientes
+    config:
+      actions: ~
+      fields:  ~
+      list:    ~
+      filter:  ~
+      form:    ~
+      edit:    ~
+      new:     ~

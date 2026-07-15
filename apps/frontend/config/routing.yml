@@ -1,0 +1,116 @@
+cita:
+  class: sfDoctrineRouteCollection
+  options:
+    model: Cita
+    module: cita
+    prefix_path: /cita
+    column: id
+    with_wildcard_routes: true
+
+medico:
+  class: sfDoctrineRouteCollection
+  options:
+    model: Medico
+    module: medico
+    prefix_path: /medico
+    column: id
+    with_wildcard_routes: true
+
+paciente:
+  class: sfDoctrineRouteCollection
+  options:
+    model: Paciente
+    module: paciente
+    prefix_path: /paciente
+    column: id
+    with_wildcard_routes: true
+
+# You can find more information about this file on the symfony website:
+# http://www.symfony-project.org/reference/1_4/en/10-Routing
+
+# default rules
+homepage:
+  url:   /
+  param: { module: panel, action: index }
+
+# generic rules
+# please, remove them by adding more specific rules
+default_index:
+  url:   /:module
+  param: { action: index }
+
+default:
+  url:   /:module/:action/*
+
+sf_guard_signin:
+  url: /login
+  param: { module: sfGuardAuth, action: signin }
+
+sf_guard_signout:
+  url: /logout
+  param: { module: sfGuardAuth, action: signout }
+
+sf_guard_forgot_password:
+  url: /forgot_password
+  param: { module: sfGuardForgotPassword, action: request }
+
+sf_guard_reset_password:
+  url: /reset_password/:token
+  param: { module: sfGuardForgotPassword, action: reset }
+  requirements:
+    token: \w+
+
+panel_createPaciente:
+  url: /panel/createPaciente
+  param: { module: panel, action: createPaciente }
+
+panel_editPaciente:
+  url: /panel/editPaciente
+  param: { module: panel, action: editPaciente }
+
+panel_updatePaciente:
+  url: /panel/updatePaciente
+  param: { module: panel, action: updatePaciente }
+
+panel_deletePaciente:
+  url: /panel/deletePaciente
+  param: { module: panel, action: deletePaciente }
+
+
+panel_createMedico:
+  url: /panel/createMedico
+  param: { module: panel, action: createMedico }
+
+panel_editMedico:
+  url: /panel/editMedico
+  param: { module: panel, action: editMedico }
+
+panel_updateMedico:
+  url: /panel/updateMedico
+  param: { module: panel, action: updateMedico }
+
+panel_deleteMedico:
+  url: /panel/deleteMedico
+  param: { module: panel, action: deleteMedico }
+
+
+panel_createCita:
+  url: /panel/createCita
+  param: { module: panel, action: createCita }
+
+panel_editCita:
+  url: /panel/editCita
+  param: { module: panel, action: editCita }
+
+panel_updateCita:
+  url: /panel/updateCita
+  param: { module: panel, action: updateCita }
+
+panel_deleteCita:
+  url: /panel/deleteCita
+  param: { module: panel, action: deleteCita }
+
+
+panel_api:
+  url: /panel/api
+  param: { module: panel, action: api }

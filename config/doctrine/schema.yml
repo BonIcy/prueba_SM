@@ -1,0 +1,82 @@
+Paciente:
+  columns:
+    id:
+      type: integer
+      primary: true
+      autoincrement: true
+    nombre:
+      type: string(100)
+      notnull: true
+    apellido:
+      type: string(100)
+      notnull: true
+    documento:
+      type: string(20)
+      unique: true
+      notnull: true
+    telefono:
+      type: string(20)
+    correo:
+      type: string(150)
+    fecha_nacimiento:
+      type: date
+
+Medico:
+  columns:
+    id:
+      type: integer
+      primary: true
+      autoincrement: true
+    nombre:
+      type: string(100)
+      notnull: true
+    apellido:
+      type: string(100)
+      notnull: true
+    especialidad:
+      type: string(100)
+      notnull: true
+    telefono:
+      type: string(20)
+    correo:
+      type: string(150)
+
+Cita:
+  columns:
+    id:
+      type: integer
+      primary: true
+      autoincrement: true
+    fecha:
+      type: date
+      notnull: true
+    hora:
+      type: time
+      notnull: true
+    motivo:
+      type: clob
+    observaciones:
+      type: clob
+    estado:
+      type: string(20)
+      default: Pendiente
+      notnull: true
+    paciente_id:
+      type: integer
+      notnull: true
+    medico_id:
+      type: integer
+      notnull: true
+
+  relations:
+    Paciente:
+      class: Paciente
+      local: paciente_id
+      foreign: id
+      onDelete: CASCADE
+
+    Medico:
+      class: Medico
+      local: medico_id
+      foreign: id
+      onDelete: RESTRICT
